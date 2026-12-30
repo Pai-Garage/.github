@@ -25,21 +25,7 @@ A broker shows profit in dollars. A person in Ukraine pays tax in hryvnias at th
 
 ## How it works
 
-```mermaid
-flowchart LR
-    U([Browser]) --> FE[Frontend<br/>React, TypeScript]
-    FE -->|REST + JWT| GW[API gateway<br/>KrakenD]
-    AU[Auth0] -.->|public keys| GW
-    GW --> CORE[Core API<br/>C#, .NET 10]
-    GW --> MD[Market Data<br/>Go]
-    GW --> NT[Notifications<br/>Go]
-    CORE -->|gRPC| MD
-    CORE -->|events| MQ{{RabbitMQ}} --> MD
-    NT -->|prices| MD
-    CORE & MD & NT --> PG[(PostgreSQL)]
-    MD --> RD[(Redis)]
-    MD --> EXT[National Bank of Ukraine<br/>Twelve Data]
-```
+<img src="images/architecture.webp" alt="Architecture: the frontend calls a KrakenD gateway, which checks Auth0 tokens and routes to Core API, Market Data and Notifications; Core talks to Market Data over gRPC and RabbitMQ events" width="100%">
 
 | Service | Responsibility | Built with |
 |---|---|---|
